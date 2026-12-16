@@ -43,8 +43,9 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
 .radio{position:fixed;z-index:3;right:clamp(12px,2vw,32px);bottom:clamp(12px,2.4vh,24px);display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:14px;background:rgb(34 12 10/.86);
   box-shadow:0 6px 20px rgb(0 0 0/.45),inset 0 0 0 1px rgb(246 198 91/.3);opacity:0;visibility:hidden;transition:opacity 1s 1.4s}
 .on .radio{opacity:1;visibility:visible}
-.pantalla{width:48px;height:48px;flex:none;border-radius:9px;overflow:hidden;background:#180a06}
-.pantalla>*{display:block;width:200px;height:200px;border:0;transform:scale(.24);transform-origin:0 0;pointer-events:none}
+.pantalla{position:relative;width:48px;height:48px;flex:none;border-radius:9px;overflow:hidden;background:#180a06}
+.pantalla>:not(img){display:block;width:200px;height:200px;border:0;transform:scale(.24);transform-origin:0 0;pointer-events:none}
+.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #cancion{width:132px;margin:0 4px;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cancion small{display:block;font-weight:500;font-size:12.5px;color:#f0d3ac}
 .radio button{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;background:none}
@@ -119,7 +120,7 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
 </section>
 <canvas id="escena" aria-label="Árbol de Navidad en 3D. Usa los botones con nombres para abrir cada presentación."></canvas>
 <aside class="radio" id="radio" aria-label="Música">
-  <div class="pantalla"><div id="video"></div></div>
+  <div class="pantalla"><div id="video"></div><img id="caratula" alt=""></div>
   <p id="cancion">Villancicos<small>Los Toribianitos</small></p>
   <button id="pausa" aria-label="Pausar o reproducir"><svg viewBox="0 0 20 20"><path class="i-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="i-play" d="M5 2.5v15L17.500 10z"/></svg></button>
   <button id="sigue" aria-label="Siguiente canción"><svg viewBox="0 0 20 20"><path d="M3 3v14l9.500-7zM14 3h3v14h-3z"/></svg></button>
@@ -138,6 +139,6 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
 <script>
 if(location.protocol=='file:')document.getElementById('ayuda').textContent='Para ver el árbol, abre el archivo «Abrir arbolito.bat».';
 </script>
-<script type="module" src="arbol.js"></script>
+<script type="module" src="arbol.js?v=mxpkthrw"></script>
 </body>
 </html>
