@@ -7,7 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const FOTOS={};
 const GENTE=await (async()=>{try{
-  const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=new Uint8Array(await (await fetch('datos.bin?v=mxpkthrw')).arrayBuffer());
+  const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=new Uint8Array(await (await fetch('datos.bin?v=mxpkyr38')).arrayBuffer());
   const k=await crypto.subtle.importKey('raw',b64(location.hash.slice(1)),'AES-GCM',false,['decrypt']);
   const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))));
   for(const n in o.fotos)FOTOS[n]=URL.createObjectURL(new Blob([b64(o.fotos[n])],{type:'image/png'}));return o.gente;
@@ -17,7 +17,9 @@ const DISCO=[['2NMETJfoS3I','Popurrí de Navidad'],['7OkFt1SMPlU','Cholito Jesú
 const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Versión ligera: celulares y equipos lentos. ?ligero o ?completo en la dirección la fuerzan. */
 const guardado=k=>{try{return sessionStorage.getItem(k);}catch{return null;}};
-const LIG=/[?&]ligero/.test(location.search)||!/[?&]completo/.test(location.search)&&(matchMedia('(pointer:coarse)').matches||innerWidth<700||guardado('ligero')=='1');
+const graficos=(()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info'),n=g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER);g.getExtension('WEBGL_lose_context')?.loseContext();return n;}catch{return'';}})();
+const flojo=/swiftshader|llvmpipe|software|basic render|intel.*\bu?hd\b|mali|adreno|powervr/i.test(graficos);
+const LIG=/[?&]ligero/.test(location.search)||!/[?&]completo/.test(location.search)&&(matchMedia('(pointer:coarse)').matches||innerWidth<700||flojo||guardado('ligero')=='1');
 let sem=77;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,r=(a,b)=>a+R()*(b-a),TAU=Math.PI*2;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),C=c=>new THREE.Color(c);
 const lienzo=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c;};
@@ -287,7 +289,7 @@ $('sigue').onclick=()=>poner(pista+1);$('volumen').oninput=e=>lista&&rad.setVolu
 await Promise.race([document.fonts.load('700 100px "Oleo Script"'),new Promise(q=>setTimeout(q,3000))]).catch(()=>{});
 armarBolas();chicas();medir();requestAnimationFrame(cuadro);
 if(!LIG&&!/[?&]completo/.test(location.search)){ // si el equipo no puede con la versión completa, se pasa solo a la ligera antes de empezar
-  const t=await new Promise(q=>{let n=0,t0;const f=x=>{if(++n==4)t0=x;if(n>4&&(n==24||x-t0>1500))q((x-t0)/(n-4));else requestAnimationFrame(f);};requestAnimationFrame(f);});
+  const t=await new Promise(q=>{let n=0,t0;const f=x=>{if(++n==4)t0=x;if(n>4&&(n==24||x-t0>1500))q((x-t0)/(n-4));else requestAnimationFrame(f);};requestAnimationFrame(f);setTimeout(q,5000,999);});
   if(t>36&&!document.hidden){try{sessionStorage.setItem('ligero','1');location.reload();await new Promise(()=>{});}catch{}}}
 $('encender').disabled=false;$('encender').textContent='Encender el arbolito';
 $('encender').onclick=()=>{audio=new AudioContext();inicio=performance.now()/1000;ocio=0;document.body.classList.add('on');document.body.classList.remove('apagado');[523,659,784,1047].forEach((f,i)=>setTimeout(campana,i*170,f));if(lista)rad.playVideo();};
