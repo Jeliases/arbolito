@@ -28,31 +28,15 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
 #nombres button{border:1px solid rgb(246 198 91/.55);background:rgb(30 8 10/.7);border-radius:7px;padding:6px 12px;min-height:36px;font-weight:700;font-size:15px}
 #nombres button:hover{border-color:var(--oro);background:#5c1522}
 #nombres button.vista{background:var(--oro);color:#3a0915;text-shadow:none}
-.luces-btn,.radio button,.tarjeta button{border:0;border-radius:8px;background:#861a30;padding:10px 16px;font-weight:700;min-height:44px}
-.luces-btn:hover,.radio button:hover,.tarjeta button:hover{background:#a8243f}
+.luces-btn,.musica,.tarjeta button{border:0;border-radius:8px;background:#861a30;padding:10px 16px;font-weight:700;min-height:44px}
+.luces-btn:hover,.musica:hover,.tarjeta button:hover{background:#a8243f}
 .luces-btn{margin-top:18px}
-.apagado .luces-btn,.apagado #nombres{visibility:hidden}
-#encender{position:fixed;left:50%;top:90%;translate:-50% -50%;z-index:5;border:0;border-radius:14px;padding:16px 32px 18px;background:var(--oro);color:#3a0915;
-  font-family:"Oleo Script",cursive;font-size:clamp(24px,2.3vw,34px);white-space:nowrap;box-shadow:0 5px 0 #a8741c,0 14px 50px rgb(255 190 80/.35)}
-#encender:hover{background:#ffd97f}
-#encender:active{translate:-50% calc(-50% + 4px);box-shadow:0 1px 0 #a8741c}
-#encender:disabled{background:#8d7443;cursor:wait}
-.on #encender{display:none}
+#cargando{position:fixed;left:50%;top:86%;translate:-50% -50%;z-index:5;color:var(--oro);font-family:"Oleo Script",cursive;font-size:clamp(24px,2.3vw,34px);white-space:nowrap}
 
-/* radio: barrita. El video mantiene sus 200x200 reales y solo se muestra reducido */
-.radio{position:fixed;z-index:3;right:clamp(12px,2vw,32px);bottom:clamp(12px,2.4vh,24px);display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:14px;background:rgb(34 12 10/.86);
-  box-shadow:0 6px 20px rgb(0 0 0/.45),inset 0 0 0 1px rgb(246 198 91/.3);opacity:0;visibility:hidden;transition:opacity 1s 1.4s}
-.on .radio{opacity:1;visibility:visible}
-.pantalla{position:relative;width:48px;height:48px;flex:none;border-radius:9px;overflow:hidden;background:#180a06}
-.pantalla>:not(img){display:block;width:200px;height:200px;border:0;transform:scale(.24);transform-origin:0 0;pointer-events:none}
-.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#cancion{width:132px;margin:0 4px;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cancion small{display:block;font-weight:500;font-size:12.5px;color:#f0d3ac}
-.radio button{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;background:none}
-.radio button:hover{background:#861a30}
-.radio svg{width:20px;height:20px;fill:currentColor}
-.radio .i-play,.radio.pausada .i-pausa{display:none}.radio.pausada .i-play{display:block}
-.radio input{width:72px;accent-color:var(--oro)}
+.musica{position:fixed;z-index:3;right:clamp(12px,2vw,32px);bottom:clamp(12px,2.4vh,24px);display:flex;align-items:center;gap:10px}
+.musica svg{width:20px;height:20px;fill:currentColor;flex:none}
+.musica .raya{display:none;stroke:currentColor;stroke-width:2}.musica.muda .raya{display:block}
+.musica[hidden],#cargando[hidden]{display:none}
 
 /* tarjeta */
 .tarjeta{position:fixed;inset:0;margin:auto;width:fit-content;max-width:min(1040px,94vw);max-height:94dvh;height:fit-content;overflow:auto;border:0;border-radius:14px;padding:clamp(14px,1.7vw,24px);
@@ -79,38 +63,34 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
   body{display:grid;height:100dvh;grid-template:auto auto auto minmax(0,1fr) auto auto/minmax(0,1fr) auto;padding:env(safe-area-inset-top) 0 max(10px,env(safe-area-inset-bottom))}
   .titulo{display:contents}
   h1{grid-area:1/1/2/3;text-align:center;font-size:clamp(30px,9vw,60px);padding:14px 12px 0}
+  .titulo #ayuda:not(.error){display:none}
   .titulo #ayuda{grid-area:2/1/3/3;text-align:center;margin:8px auto 0;padding:0 18px;max-width:46ch}
-  .on .titulo #ayuda{display:none}
   .titulo #cuenta{grid-area:3/1;align-self:center;margin:8px 0 8px 16px}
   .luces-btn{grid-area:3/2;margin:8px 14px 8px 0;padding:8px 14px}
   #escena{position:relative;inset:auto;grid-area:4/1/5/3;min-height:0}
   #nombres{grid-area:5/1/6/3;flex-wrap:nowrap;overflow-x:auto;margin:8px 0;padding:4px 14px;scrollbar-width:none}
   #nombres button{min-height:44px}
-  .radio{position:relative;right:auto;bottom:auto;grid-area:6/1/7/3;margin:0 12px}
-  #cancion{flex:1;width:auto}
-  #encender{top:82%}
+  .musica{position:relative;right:auto;bottom:auto;grid-area:6/1/7/3;justify-self:center}
 }
 /* celular echado */
 @media (max-height:540px) and (min-aspect-ratio:11/10){
   .titulo{left:max(14px,env(safe-area-inset-left));top:10px;width:30vw}
   h1{font-size:clamp(22px,3.6vw,34px)}
   .titulo p{margin-top:6px;font-size:13.5px;line-height:1.35}
-  .on .titulo #ayuda{display:none}
+  .titulo #ayuda:not(.error){display:none}
   #nombres{gap:6px;margin-top:8px}
   #nombres button{font-size:13.5px;padding:4px 10px}
   .luces-btn{margin-top:10px;padding:6px 12px;font-size:14px}
-  .radio{right:max(10px,env(safe-area-inset-right));bottom:8px}
-  #encender{top:84%}
+  .musica{right:max(10px,env(safe-area-inset-right));bottom:8px}
 }
 @media (max-width:760px),(max-height:540px){
   #tTexto:not(:empty){display:block}
   .tarjeta{padding:14px}
   .tarjeta header{margin-bottom:10px}
 }
-#encender[hidden]{display:none}
 </style>
 </head>
-<body class="apagado">
+<body>
 <section class="titulo">
   <h1>El arbolito del grupo</h1>
   <p id="ayuda">Arrastra para girarlo. Toca una bola con nombre para leer su presentación, o la guirnalda para que salga alguien al azar.</p>
@@ -119,15 +99,9 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
   <button class="luces-btn" id="cambiar">Luces: cálidas</button>
 </section>
 <canvas id="escena" aria-label="Árbol de Navidad en 3D. Usa los botones con nombres para abrir cada presentación."></canvas>
-<aside class="radio" id="radio" aria-label="Música">
-  <div class="pantalla"><div id="video"></div><img id="caratula" alt=""></div>
-  <p id="cancion">Villancicos<small>Los Toribianitos</small></p>
-  <button id="pausa" aria-label="Pausar o reproducir"><svg viewBox="0 0 20 20"><path class="i-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="i-play" d="M5 2.5v15L17.500 10z"/></svg></button>
-  <button id="sigue" aria-label="Siguiente canción"><svg viewBox="0 0 20 20"><path d="M3 3v14l9.500-7zM14 3h3v14h-3z"/></svg></button>
-  <input id="volumen" type="range" min="0" max="100" value="55" aria-label="Volumen">
-</aside>
+<button class="musica" id="musica" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l10-2v12.500a2.800 2.800 0 1 1-2-2.700V6L9 7.200v8.300a2.800 2.800 0 1 1-2-2.700z"/><path class="raya" d="M2 2l16 16"/></svg><span id="cancion"></span></button>
 
-<button id="encender" disabled>Armando el árbol…</button>
+<p id="cargando">Armando el árbol…</p>
 
 <dialog class="tarjeta" id="tarjeta" closedby="any" aria-labelledby="tNombre">
   <header><h2 id="tNombre"></h2><button id="cerrar">Cerrar</button></header>
@@ -137,8 +111,8 @@ h1{font-family:"Oleo Script",cursive;font-weight:700;font-size:clamp(34px,4.5vw,
 </dialog>
 
 <script>
-if(location.protocol=='file:')document.getElementById('ayuda').textContent='Para ver el árbol, abre el archivo «Abrir arbolito.bat».';
+if(location.protocol=='file:'){const a=document.getElementById('ayuda');a.className='error';a.textContent='Para ver el árbol, abre el archivo «Abrir arbolito.bat».';document.getElementById('cargando').hidden=true;}
 </script>
-<script type="module" src="arbol.js?v=mxpkyr38"></script>
+<script type="module" src="arbol.js?v=mxuu6ojv"></script>
 </body>
 </html>
